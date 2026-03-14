@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Ultimate SQL Tutorial | Blog | ShineVerse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1218;
+    --bg3: #151a22;
+    --surface: #1a2030;
+    --surface2: #212838;
+    --border: #2a3345;
+    --border2: #3a4560;
+    --accent: #6ee7f7;
+    --accent2: #a78bfa;
+    --accent3: #f472b6;
+    --gold: #fbbf24;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --green: #4ade80;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(110,231,247,0.12) 0%, transparent 70%),
+      linear-gradient(135deg, #0a0c10 0%, #0f1825 50%, #0a0f1c 100%);
+  }
+
+  .hero-banner-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(110,231,247,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,231,247,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+  }
+
+  .hero-banner-text {
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(110,231,247,0.1);
+    border: 1px solid rgba(110,231,247,0.2);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero-banner-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .hero-banner-text h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--text2);
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── LAYOUT ── */
+  .page-wrapper {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+  }
+
+  .toc-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+
+  .toc-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .toc-list a {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+
+  .toc-list a:hover {
+    background: rgba(110,231,247,0.08);
+    color: var(--accent);
+  }
+
+  /* ── ARTICLE ── */
+  .article {
+    min-width: 0;
+  }
+
+  .article-intro {
+    background: linear-gradient(135deg, rgba(110,231,247,0.06), rgba(167,139,250,0.06));
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text2);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* headings */
+  .article h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 80px;
+  }
+
+  .article h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 80px;
+  }
+
+  .article h3::before {
+    content: '▸ ';
+    color: var(--accent);
+    font-size: 0.8em;
+  }
+
+  .article h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 80px;
+  }
+
+  .article p {
+    color: var(--text2);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .article strong { color: var(--text); font-weight: 600; }
+
+  .article ul, .article ol {
+    margin: 0.75rem 0 1.25rem 1.25rem;
+    color: var(--text2);
+  }
+
+  .article li { margin-bottom: 0.4rem; }
+
+  /* code */
+  .article code {
+    font-family: var(--mono);
+    font-size: 0.82em;
+    background: rgba(110,231,247,0.1);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .article pre {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    position: relative;
+  }
+
+  .article pre::before {
+    content: 'SQL';
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    font-size: 0.65rem;
+    font-family: var(--mono);
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .article pre code {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    background: none;
+    color: var(--text);
+    padding: 0;
+    line-height: 1.7;
+  }
+
+  /* Keyword highlighting via spans - added by JS */
+  .kw-keyword { color: #f472b6; }
+  .kw-function { color: #a78bfa; }
+  .kw-string { color: #4ade80; }
+  .kw-number { color: #fb923c; }
+  .kw-comment { color: var(--text3); font-style: italic; }
+
+  /* blockquote */
+  .article blockquote {
+    border-left: 3px solid var(--gold);
+    background: rgba(251,191,36,0.05);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 1rem 0;
+    color: var(--text2);
+    font-size: 0.9rem;
+  }
+
+  .article blockquote strong { color: var(--gold); }
+
+  /* hr */
+  .article hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* tables */
+  .article .table-wrap {
+    overflow-x: auto;
+    margin: 1.25rem 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .article th {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .article td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+  }
+
+  .article tr:last-child td { border-bottom: none; }
+  .article tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .article td code { font-size: 0.8em; }
+
+  /* steps */
+  .step-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    position: relative;
+  }
+
+  .step-label {
+    position: absolute;
+    top: -10px;
+    left: 1rem;
+    background: var(--accent);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ad banner */
+  .ad-banner {
+    display: block;
+    background: linear-gradient(135deg, #1a2535, #1f2d40);
+    border: 1px solid rgba(110,231,247,0.2);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.75rem;
+    text-align: center;
+    text-decoration: none;
+    margin: 2rem 0;
+    transition: all 0.2s;
+  }
+
+  .ad-banner:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .ad-banner-inner { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .ad-banner-tag { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; }
+  .ad-banner-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 0.15rem 0; }
+  .ad-banner-sub { font-size: 0.8rem; color: var(--text2); }
+  .ad-banner-btn { padding: 0.5rem 1.25rem; background: var(--accent); color: #000; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+
+  /* quiz box */
+  .quiz-box {
+    background: linear-gradient(135deg, rgba(167,139,250,0.07), rgba(244,114,182,0.05));
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .quiz-box-title {
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* tags */
+  .tags-section { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .tags-label { font-size: 0.8rem; color: var(--text3); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    padding: 2rem 2rem 1.5rem;
+  }
+
+
+  .footer-bottom {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text3);
+  }
+
+  .footer-bottom a { color: var(--text3); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--accent); }
+
+  /* ── SCROLL PROGRESS ── */
+  #scroll-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 999;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .page-wrapper { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* fade in animation */
+  .article > * {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* numbered list steps */
+  .steps-list { counter-reset: steps; list-style: none; margin-left: 0; }
+  .steps-list > li {
+    counter-increment: steps;
+    position: relative;
+    padding-left: 2.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--text2);
+  }
+  .steps-list > li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: rgba(110,231,247,0.12);
+    border: 1px solid rgba(110,231,247,0.25);
+    color: var(--accent);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .inline-note {
+    background: rgba(74,222,128,0.06);
+    border: 1px solid rgba(74,222,128,0.2);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 0.875rem;
+    color: var(--green);
+  }
+</style>
+</head>
+<body>
+
+<div id="scroll-bar"></div>
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+  <div class="hero-banner-grid"></div>
+  <div class="hero-banner-text">
+    <div class="hero-badge">✦ Tutorial</div>
+    <h1>The Ultimate <em>SQL</em> Tutorial</h1>
+    <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem auto;">
+      <img src="ShineVerse Logo.png" alt="Logo" style="width: 100px; height: 100px; object-fit: contain; border-radius: 12px;">
+      <img src="ShineVerse.png" alt="ShineVerse Pic" style="width: 400px; height: 100px; object-fit: contain; border-radius: 12px;">
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrapper">
+  <!-- SIDEBAR TOC -->
+  <aside class="sidebar">
+    <div class="toc-card">
+      <div class="toc-title">📋 Table of Contents</div>
+      <ul class="toc-list">
+        <li><a href="#install">Installing MySQL</a></li>
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#working-tables">Working with Tables</a></li>
+        <li><a href="#inserting">Inserting Data</a></li>
+        <li><a href="#querying">Querying Data (SELECT)</a></li>
+        <li><a href="#update">UPDATE – Modifying Data</a></li>
+        <li><a href="#delete">DELETE – Removing Data</a></li>
+        <li><a href="#constraints">MySQL Constraints</a></li>
+        <li><a href="#functions">SQL Functions</a></li>
+        <li><a href="#transactions">Transactions & AutoCommit</a></li>
+        <li><a href="#primary-key">PRIMARY KEY</a></li>
+        <li><a href="#foreign-keys">Foreign Keys</a></li>
+        <li><a href="#joins">SQL JOINs</a></li>
+        <li><a href="#union">UNION & UNION ALL</a></li>
+        <li><a href="#self-join">Self JOIN</a></li>
+        <li><a href="#views">MySQL Views</a></li>
+        <li><a href="#indexes">MySQL Indexes</a></li>
+        <li><a href="#subqueries">Subqueries</a></li>
+        <li><a href="#groupby">GROUP BY & HAVING</a></li>
+        <li><a href="#procedures">Stored Procedures</a></li>
+        <li><a href="#triggers">Triggers</a></li>
+        <li><a href="#more">More on MySQL</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ARTICLE -->
+  <article class="article">
+
+    <div class="article-intro">
+      "MySQL is a database management system. A Database Management System (DBMS) is software that interacts with end users, applications, and the database itself to capture and analyze data."
+    </div>
+
+    <!-- ── INSTALLING ── -->
+    <h2 id="install">Installing MySQL</h2>
+
+    <h3>What is MySQL Workbench?</h3>
+    <p>MySQL Workbench is a visual tool for database architects, developers, and DBAs. It provides data modeling, SQL development, and comprehensive administration tools for server configuration, user administration, backup, and much more.</p>
+
+    <h3>What is a Database Management System (DBMS)?</h3>
+    <p>A Database Management System (DBMS) is software that interacts with end users, applications, and the database itself to capture and analyze data. It allows for the creation, retrieval, updating, and management of data in databases. If you know one DBMS, you can easily transition to another, as they share similar concepts and functionalities.</p>
+
+    <h3>Windows / macOS Installation</h3>
+    <ol class="steps-list">
+      <li>Download from: <code>https://dev.mysql.com/downloads/installer/</code></li>
+      <li>Run the installer and choose <strong>Developer Default</strong>.</li>
+      <li>Set a root password when prompted.</li>
+      <li>Install MySQL Workbench (optional but helpful GUI).</li>
+    </ol>
+
+    <h3>Linux (Ubuntu) Installation</h3>
+    <p>Follow these steps to install MySQL and create a user:</p>
+
+    <h4>Step 1: Update Package Index</h4>
+    <pre><code>sudo apt update</code></pre>
+
+    <h4>Step 2: Install MySQL Server</h4>
+    <pre><code>sudo apt install mysql-server</code></pre>
+
+    <h4>Step 3: Secure the Installation</h4>
+    <pre><code>sudo mysql_secure_installation</code></pre>
+    <p>Choose your options (yes to most).</p>
+
+    <h4>Step 4: Create a User <code>'Shivam'@'localhost'</code></h4>
+    <p>Log into MySQL:</p>
+    <pre><code>sudo mysql</code></pre>
+    <p>Run the following SQL commands:</p>
+    <pre><code>CREATE USER 'Shivam'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON *.* TO 'Shivam'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+EXIT;</code></pre>
+
+    <h4>Step 5: Test Login</h4>
+    <pre><code>mysql -u Shivam -p</code></pre>
+    <p>Enter the password: <code>password</code></p>
+    <div class="inline-note">💡 Make sure to replace <code>'password'</code> with a secure password of your choice in production environments.</div>
+
+    <!-- ── GETTING STARTED ── -->
+    <h2 id="getting-started">Getting Started with MySQL</h2>
+
+    <h3>What is a Database?</h3>
+    <p>A <strong>database</strong> is a container that stores related data in an organized way. In MySQL, a database holds one or more <strong>tables</strong>.</p>
+    <ul>
+      <li><strong>Folder analogy</strong>: A <em>database</em> is like a folder. Each <em>table</em> is a file inside. The <em>rows</em> are like the content.</li>
+      <li><strong>Excel analogy</strong>: A <em>database</em> is like an Excel workbook. Each <em>table</em> is a separate sheet. Each <em>row</em> in the table is like a row in Excel.</li>
+    </ul>
+
+    <h4>Step 1: Create a Database</h4>
+    <pre><code>CREATE DATABASE startersql;</code></pre>
+    <p>After creating, either right-click in MySQL Workbench and select <strong>"Set as Default Schema"</strong>, or use:</p>
+    <pre><code>USE startersql;</code></pre>
+
+    <h4>Step 2: Create a Table</h4>
+    <pre><code>CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    gender ENUM('Male', 'Female', 'Other'),
+    date_of_birth DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+
+    <h4>Step 3: Drop the Database</h4>
+    <pre><code>DROP DATABASE startersql;</code></pre>
+    <blockquote><strong>⚠️ Be careful</strong> — this will delete everything in that database.</blockquote>
+
+    <h4>Data Types Explained</h4>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>INT</code></td><td>Integer type, used for whole numbers</td></tr>
+        <tr><td><code>VARCHAR(100)</code></td><td>Variable-length string, up to 100 characters</td></tr>
+        <tr><td><code>ENUM</code></td><td>A string chosen from a list of permitted values</td></tr>
+        <tr><td><code>DATE</code></td><td>Stores date values</td></tr>
+        <tr><td><code>TIMESTAMP</code></td><td>Stores date and time</td></tr>
+        <tr><td><code>BOOLEAN</code></td><td>Stores TRUE or FALSE values</td></tr>
+        <tr><td><code>DECIMAL(10,2)</code></td><td>Exact numeric data — useful for financial data</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Constraints Explained</h4>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Constraint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>AUTO_INCREMENT</code></td><td>Automatically generates a unique number for each row</td></tr>
+        <tr><td><code>PRIMARY KEY</code></td><td>Uniquely identifies each row in the table</td></tr>
+        <tr><td><code>NOT NULL</code></td><td>Ensures a column cannot have a NULL value</td></tr>
+        <tr><td><code>UNIQUE</code></td><td>Ensures all values in a column are different</td></tr>
+        <tr><td><code>DEFAULT</code></td><td>Sets a default value for a column if no value is provided</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── WORKING WITH TABLES ── -->
+    <h2 id="working-tables">Working with Tables in MySQL</h2>
+
+    <h3>Selecting Data from a Table</h3>
+    <pre><code>SELECT * FROM users;         -- All columns
+SELECT name, email FROM users; -- Specific columns</code></pre>
+
+    <h3>Renaming a Table</h3>
+    <pre><code>RENAME TABLE users TO customers;
+RENAME TABLE customers TO users;</code></pre>
+
+    <h3>Altering a Table</h3>
+    <pre><code>-- Add a Column
+ALTER TABLE users ADD COLUMN is_active BOOLEAN DEFAULT TRUE;
+
+-- Drop a Column
+ALTER TABLE users DROP COLUMN is_active;
+
+-- Modify a Column Type
+ALTER TABLE users MODIFY COLUMN name VARCHAR(150);</code></pre>
+
+    <h3>Move a Column to a Position</h3>
+    <pre><code>-- Move email to first position
+ALTER TABLE users MODIFY COLUMN email VARCHAR(100) FIRST;
+
+-- Move gender after name
+ALTER TABLE users MODIFY COLUMN gender ENUM('Male', 'Female', 'Other') AFTER name;</code></pre>
+
+    <!-- ── INSERTING ── -->
+    <h2 id="inserting">Inserting Data into MySQL Tables</h2>
+
+    <h3>Full Row Insert</h3>
+    <pre><code>INSERT INTO users VALUES
+(1, 'Alice', 'alice@example.com', 'Female', '1995-05-14', DEFAULT);</code></pre>
+
+    <h3>Insert by Specifying Column Names (Best Practice)</h3>
+    <pre><code>INSERT INTO users (name, email, gender, date_of_birth) VALUES
+('Bob', 'bob@example.com', 'Male', '1990-11-23');</code></pre>
+
+    <h3>Insert Multiple Rows at Once</h3>
+    <pre><code>INSERT INTO users (name, email, gender, date_of_birth) VALUES
+('Charlie', 'charlie@example.com', 'Other', '1988-02-17'),
+('David', 'david@example.com', 'Male', '2000-08-09'),
+('Eva', 'eva@example.com', 'Female', '1993-12-30');</code></pre>
+
+    <!-- ── QUERYING ── -->
+    <h2 id="querying">Querying Data in MySQL using <code>SELECT</code></h2>
+
+    <h3>Filtering Rows with <code>WHERE</code></h3>
+    <pre><code>-- Equal To
+SELECT * FROM users WHERE gender = 'Male';
+
+-- Not Equal To
+SELECT * FROM users WHERE gender != 'Female';
+
+-- Greater Than / Less Than
+SELECT * FROM users WHERE date_of_birth &lt; '1995-01-01';
+SELECT * FROM users WHERE id > 10;</code></pre>
+
+    <h3>Working with NULL</h3>
+    <pre><code>SELECT * FROM users WHERE date_of_birth IS NULL;
+SELECT * FROM users WHERE date_of_birth IS NOT NULL;</code></pre>
+
+    <h3>BETWEEN, IN, LIKE</h3>
+    <pre><code>-- BETWEEN
+SELECT * FROM users WHERE date_of_birth BETWEEN '1990-01-01' AND '2000-12-31';
+
+-- IN
+SELECT * FROM users WHERE gender IN ('Male', 'Other');
+
+-- LIKE
+SELECT * FROM users WHERE name LIKE 'A%';   -- Starts with A
+SELECT * FROM users WHERE name LIKE '%a';   -- Ends with a
+SELECT * FROM users WHERE name LIKE '%li%'; -- Contains 'li'</code></pre>
+
+    <h3>AND / OR / ORDER BY / LIMIT</h3>
+    <pre><code>SELECT * FROM users WHERE gender = 'Female' AND date_of_birth > '1990-01-01';
+
+SELECT * FROM users ORDER BY date_of_birth ASC;
+SELECT * FROM users ORDER BY name DESC;
+
+SELECT * FROM users LIMIT 5;
+SELECT * FROM users LIMIT 10 OFFSET 5;
+SELECT * FROM users ORDER BY created_at DESC LIMIT 10;</code></pre>
+
+    <div class="quiz-box">
+      <div class="quiz-box-title">🧠 Quick Quiz</div>
+      <p>What do these queries do?</p>
+      <pre><code>SELECT * FROM users WHERE salary > 60000 ORDER BY created_at DESC LIMIT 5;</code></pre>
+      <pre><code>SELECT * FROM users WHERE salary BETWEEN 50000 AND 70000;</code></pre>
+    </div>
+
+    <!-- ── UPDATE ── -->
+    <h2 id="update">UPDATE – Modifying Existing Data</h2>
+
+    <pre><code>-- Basic Syntax
+UPDATE table_name
+SET column1 = value1, column2 = value2
+WHERE condition;
+
+-- Update One Column
+UPDATE users SET name = 'Alicia' WHERE id = 1;
+
+-- Update Multiple Columns
+UPDATE users SET name = 'Robert', email = 'robert@example.com' WHERE id = 2;
+
+-- WARNING: No WHERE clause updates ALL rows!
+UPDATE users SET gender = 'Other';</code></pre>
+
+    <div class="quiz-box">
+      <div class="quiz-box-title">🧠 Quick Quiz – Practice UPDATE</div>
+      <pre><code>-- 1. Update salary of user id=5 to ₹70,000
+UPDATE users SET salary = 70000 WHERE id = 5;
+
+-- 2. Change name for email 'aisha@example.com'
+UPDATE users SET name = 'Aisha Khan' WHERE email = 'aisha@example.com';
+
+-- 3. Increase salary by ₹10,000 where salary &lt; ₹60,000
+UPDATE users SET salary = salary + 10000 WHERE salary &lt; 60000;</code></pre>
+    </div>
+
+    <!-- ── DELETE ── -->
+    <h2 id="delete">DELETE – Removing Data from a Table</h2>
+
+    <pre><code>-- Delete One Row
+DELETE FROM users WHERE id = 3;
+
+-- Delete Multiple Rows
+DELETE FROM users WHERE gender = 'Other';
+
+-- Delete All Rows (keeps table structure)
+DELETE FROM users;
+
+-- Drop the Entire Table
+DROP TABLE users;</code></pre>
+
+    <blockquote><strong>Best Practice:</strong> Always use <code>WHERE</code> unless you're intentionally updating/deleting everything. Run a <code>SELECT</code> with the same <code>WHERE</code> first to confirm what will be affected.</blockquote>
+
+    <!-- ── CONSTRAINTS ── -->
+    <h2 id="constraints">MySQL Constraints</h2>
+
+    <h3>1. UNIQUE Constraint</h3>
+    <pre><code>CREATE TABLE users (
+    id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE
+);
+
+-- Add later
+ALTER TABLE users ADD CONSTRAINT unique_email UNIQUE (email);</code></pre>
+
+    <h3>2. NOT NULL Constraint</h3>
+    <pre><code>ALTER TABLE users MODIFY COLUMN name VARCHAR(100) NOT NULL;
+-- Make nullable again:
+ALTER TABLE users MODIFY COLUMN name VARCHAR(100) NULL;</code></pre>
+
+    <h3>3. CHECK Constraint</h3>
+    <pre><code>ALTER TABLE users
+ADD CONSTRAINT chk_dob CHECK (date_of_birth > '2000-01-01');</code></pre>
+
+    <h3>4. DEFAULT Constraint</h3>
+    <pre><code>ALTER TABLE users ALTER COLUMN is_active SET DEFAULT TRUE;</code></pre>
+
+    <h3>5. PRIMARY KEY & AUTO_INCREMENT</h3>
+    <pre><code>CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100)
+);
+-- Change starting value:
+ALTER TABLE users AUTO_INCREMENT = 1000;</code></pre>
+
+    <h3>Summary</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Constraint</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>UNIQUE</code></td><td>Prevents duplicate values</td></tr>
+        <tr><td><code>NOT NULL</code></td><td>Ensures value is not NULL</td></tr>
+        <tr><td><code>CHECK</code></td><td>Restricts values using a condition</td></tr>
+        <tr><td><code>DEFAULT</code></td><td>Sets a default value</td></tr>
+        <tr><td><code>PRIMARY KEY</code></td><td>Uniquely identifies each row</td></tr>
+        <tr><td><code>AUTO_INCREMENT</code></td><td>Automatically generates unique numbers</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── FUNCTIONS ── -->
+    <h2 id="functions">SQL Functions (MySQL)</h2>
+
+    <h3>1. Aggregate Functions</h3>
+    <pre><code>-- COUNT
+SELECT COUNT(*) FROM users;
+SELECT COUNT(*) FROM users WHERE gender = 'Female';
+
+-- MIN / MAX
+SELECT MIN(salary) AS min_salary, MAX(salary) AS max_salary FROM users;
+
+-- SUM
+SELECT SUM(salary) AS total_payroll FROM users;
+
+-- AVG
+SELECT AVG(salary) AS avg_salary FROM users;
+
+-- GROUP BY
+SELECT gender, AVG(salary) AS avg_salary
+FROM users
+GROUP BY gender;</code></pre>
+
+    <h3>2. String Functions</h3>
+    <pre><code>SELECT name, LENGTH(name) AS name_length FROM users;
+SELECT name, LOWER(name) AS lowercase_name FROM users;
+SELECT name, UPPER(name) AS uppercase_name FROM users;
+SELECT CONCAT(name, ' &lt;', email, '&gt;') AS user_contact FROM users;</code></pre>
+
+    <h3>3. Date Functions</h3>
+    <pre><code>SELECT NOW();
+SELECT name, YEAR(date_of_birth) AS birth_year FROM users;
+SELECT name, DATEDIFF(CURDATE(), date_of_birth) AS days_lived FROM users;
+SELECT name, TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS age FROM users;</code></pre>
+
+    <h3>4. Mathematical Functions</h3>
+    <pre><code>SELECT salary,
+       ROUND(salary) AS rounded,
+       FLOOR(salary) AS floored,
+       CEIL(salary) AS ceiled
+FROM users;
+
+SELECT id, MOD(id, 2) AS remainder FROM users;</code></pre>
+
+    <h3>5. Conditional Functions</h3>
+    <pre><code>SELECT name, gender,
+       IF(gender = 'Female', 'Yes', 'No') AS is_female
+FROM users;</code></pre>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>COUNT()</code></td><td>Count rows</td></tr>
+        <tr><td><code>SUM()</code></td><td>Total of a column</td></tr>
+        <tr><td><code>AVG()</code></td><td>Average of values</td></tr>
+        <tr><td><code>MIN() / MAX()</code></td><td>Lowest / highest value</td></tr>
+        <tr><td><code>LENGTH()</code></td><td>String length</td></tr>
+        <tr><td><code>CONCAT()</code></td><td>Merge strings</td></tr>
+        <tr><td><code>YEAR() / DATEDIFF()</code></td><td>Date breakdown / age</td></tr>
+        <tr><td><code>ROUND()</code></td><td>Rounding numbers</td></tr>
+        <tr><td><code>IF()</code></td><td>Conditional logic</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── TRANSACTIONS ── -->
+    <h2 id="transactions">MySQL Transactions and AutoCommit</h2>
+
+    <p>By default, MySQL operates in <strong>AutoCommit</strong> mode — every SQL statement is treated as a transaction and committed automatically.</p>
+
+    <h3>Disabling AutoCommit</h3>
+    <pre><code>SET autocommit = 0;</code></pre>
+    <blockquote><strong>Important:</strong> Until you execute a <code>COMMIT</code>, your changes are not permanent.</blockquote>
+
+    <h3>COMMIT & ROLLBACK</h3>
+    <pre><code>-- Save changes
+COMMIT;
+
+-- Revert changes
+ROLLBACK;</code></pre>
+
+    <h3>Example Workflow</h3>
+    <pre><code>SET autocommit = 0;
+
+UPDATE users SET salary = 80000 WHERE id = 5;
+
+-- Happy with changes?
+COMMIT;
+
+-- Not happy? Revert:
+ROLLBACK;
+
+-- Re-enable autocommit:
+SET autocommit = 1;</code></pre>
+
+    <!-- ── PRIMARY KEY ── -->
+    <h2 id="primary-key">Understanding <code>PRIMARY KEY</code> in MySQL</h2>
+
+    <p>A <strong>PRIMARY KEY</strong> uniquely identifies each row in a table. It must be unique, cannot be NULL, and each table can have only one primary key.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>PRIMARY KEY</th><th>UNIQUE</th></tr></thead>
+      <tbody>
+        <tr><td>Must be unique</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Allows NULL</td><td>No</td><td>Yes (one or more)</td></tr>
+        <tr><td>Allowed count</td><td>Only one per table</td><td>Multiple allowed</td></tr>
+        <tr><td>Dropping</td><td>More restricted</td><td>Can drop anytime</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <pre><code>-- Drop PRIMARY KEY
+ALTER TABLE users DROP PRIMARY KEY;
+
+-- Drop UNIQUE constraint
+ALTER TABLE users DROP INDEX email;
+
+-- Change AUTO_INCREMENT start value
+ALTER TABLE users AUTO_INCREMENT = 1000;</code></pre>
+
+    <!-- ── FOREIGN KEYS ── -->
+    <h2 id="foreign-keys">Foreign Keys in MySQL</h2>
+
+    <p>A <strong>foreign key</strong> creates a link between two tables, ensuring values in one table match values in another.</p>
+
+    <pre><code>CREATE TABLE addresses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    street VARCHAR(255),
+    city VARCHAR(100),
+    state VARCHAR(100),
+    pincode VARCHAR(10),
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users(id)
+);</code></pre>
+
+    <h3>ON DELETE Options</h3>
+    <pre><code>-- CASCADE: auto-delete related rows
+CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+
+-- Add later:
+ALTER TABLE addresses
+ADD CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;</code></pre>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>ON DELETE Option</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr><td><code>CASCADE</code></td><td>Deletes all related rows in child table</td></tr>
+        <tr><td><code>SET NULL</code></td><td>Sets the foreign key to NULL in the child table</td></tr>
+        <tr><td><code>RESTRICT</code></td><td>Prevents deletion of parent if child exists (default)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── JOINS ── -->
+    <h2 id="joins">SQL JOINs in MySQL</h2>
+
+    <p>JOINs combine rows from two or more tables based on related columns.</p>
+
+    <h3>1. INNER JOIN</h3>
+    <p>Returns <strong>only the matching rows</strong> from both tables.</p>
+    <pre><code>SELECT users.name, addresses.city
+FROM users
+INNER JOIN addresses ON users.id = addresses.user_id;</code></pre>
+
+    <h3>2. LEFT JOIN</h3>
+    <p>Returns <strong>all rows from the left table</strong>, with NULLs for unmatched right rows.</p>
+    <pre><code>SELECT users.name, addresses.city
+FROM users
+LEFT JOIN addresses ON users.id = addresses.user_id;</code></pre>
+
+    <h3>3. RIGHT JOIN</h3>
+    <p>Returns <strong>all rows from the right table</strong>, with NULLs for unmatched left rows.</p>
+    <pre><code>SELECT users.name, addresses.city
+FROM users
+RIGHT JOIN addresses ON users.id = addresses.user_id;</code></pre>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>JOIN Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>INNER JOIN</code></td><td>Only matching rows from both tables</td></tr>
+        <tr><td><code>LEFT JOIN</code></td><td>All rows from left + matching from right</td></tr>
+        <tr><td><code>RIGHT JOIN</code></td><td>All rows from right + matching from left</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── UNION ── -->
+    <h2 id="union">SQL <code>UNION</code> and <code>UNION ALL</code></h2>
+
+    <pre><code>-- UNION (removes duplicates)
+SELECT name FROM users
+UNION
+SELECT name FROM admin_users;
+
+-- UNION ALL (keeps duplicates)
+SELECT name FROM users
+UNION ALL
+SELECT name FROM admin_users;
+
+-- With roles
+SELECT name, 'User' AS role FROM users
+UNION
+SELECT name, 'Admin' AS role FROM admin_users
+ORDER BY name;</code></pre>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Operator</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr><td><code>UNION</code></td><td>Combines results, removes duplicates</td></tr>
+        <tr><td><code>UNION ALL</code></td><td>Combines results, keeps duplicates</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── SELF JOIN ── -->
+    <h2 id="self-join">Self JOIN in MySQL</h2>
+
+    <p>A Self JOIN joins a table with itself. Useful for referral-based or hierarchical data.</p>
+
+    <pre><code>-- Add referral column
+ALTER TABLE users ADD COLUMN referred_by_id INT;
+
+-- Update referrals
+UPDATE users SET referred_by_id = 1 WHERE id IN (2, 3);
+
+-- Self JOIN to get referrer names
+SELECT 
+  a.id,
+  a.name AS user_name,
+  b.name AS referred_by
+FROM users a
+LEFT JOIN users b ON a.referred_by_id = b.id;</code></pre>
+
+    <!-- ── VIEWS ── -->
+    <h2 id="views">MySQL Views</h2>
+
+    <p>A <strong>view</strong> is a virtual table based on a <code>SELECT</code> query. It always reflects current data in the base tables.</p>
+
+    <pre><code>-- Create a View
+CREATE VIEW high_salary_users AS
+SELECT id, name, salary
+FROM users
+WHERE salary > 70000;
+
+-- Query the View
+SELECT * FROM high_salary_users;
+
+-- Drop the View
+DROP VIEW high_salary_users;</code></pre>
+
+    <div class="inline-note">✅ Views always reflect live data — no need to update them manually when base table changes.</div>
+
+    <!-- ── INDEXES ── -->
+    <h2 id="indexes">MySQL Indexes</h2>
+
+    <pre><code>-- View indexes on a table
+SHOW INDEXES FROM users;
+
+-- Create a single-column index
+CREATE INDEX idx_email ON users(email);
+
+-- Create a multi-column index
+CREATE INDEX idx_gender_salary ON users(gender, salary);
+
+-- Drop an index
+DROP INDEX idx_email ON users;</code></pre>
+
+    <blockquote><strong>Note:</strong> Indexes speed up reads but slightly slow down <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code>. Use them only where needed.</blockquote>
+
+    <!-- ── SUBQUERIES ── -->
+    <h2 id="subqueries">Subqueries in MySQL</h2>
+
+    <pre><code>-- Scalar Subquery: users earning above average
+SELECT id, name, salary
+FROM users
+WHERE salary > (
+    SELECT AVG(salary) FROM users
+);
+
+-- Subquery with IN
+SELECT id, name, referred_by_id
+FROM users
+WHERE referred_by_id IN (
+    SELECT id FROM users WHERE salary > 75000
+);
+
+-- Subquery in SELECT
+SELECT name, salary,
+  (SELECT AVG(salary) FROM users) AS average_salary
+FROM users;</code></pre>
+
+    <!-- ── GROUP BY & HAVING ── -->
+    <h2 id="groupby">GROUP BY and HAVING in MySQL</h2>
+
+    <pre><code>-- Average salary by gender
+SELECT gender, AVG(salary) AS average_salary
+FROM users
+GROUP BY gender;
+
+-- HAVING: filter groups after aggregation
+SELECT gender, AVG(salary) AS avg_salary
+FROM users
+GROUP BY gender
+HAVING AVG(salary) > 75000;
+
+-- ROLLUP for subtotals
+SELECT gender, COUNT(*) AS total_users
+FROM users
+GROUP BY gender WITH ROLLUP;</code></pre>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Clause</th><th>Purpose</th><th>Aggregates?</th></tr></thead>
+      <tbody>
+        <tr><td><code>WHERE</code></td><td>Filters rows before grouping</td><td>No</td></tr>
+        <tr><td><code>GROUP BY</code></td><td>Groups rows by column values</td><td>N/A</td></tr>
+        <tr><td><code>HAVING</code></td><td>Filters groups after aggregation</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── STORED PROCEDURES ── -->
+    <h2 id="procedures">Stored Procedures in MySQL</h2>
+
+    <p>A <strong>stored procedure</strong> is a saved SQL block that can be executed later — useful for encapsulating reusable logic.</p>
+
+    <pre><code>DELIMITER $$
+
+CREATE PROCEDURE AddUser(
+    IN p_name VARCHAR(100),
+    IN p_email VARCHAR(100),
+    IN p_gender ENUM('Male', 'Female', 'Other'),
+    IN p_dob DATE,
+    IN p_salary INT
+)
+BEGIN
+    INSERT INTO users (name, email, gender, date_of_birth, salary)
+    VALUES (p_name, p_email, p_gender, p_dob, p_salary);
+END$$
+
+DELIMITER ;
+
+-- Call the procedure
+CALL AddUser('Kiran Sharma', 'kiran@example.com', 'Female', '1994-06-15', 72000);
+
+-- View procedures
+SHOW PROCEDURE STATUS WHERE Db = 'startersql';
+
+-- Drop procedure
+DROP PROCEDURE IF EXISTS AddUser;</code></pre>
+
+    <!-- ── TRIGGERS ── -->
+    <h2 id="triggers">Triggers in MySQL</h2>
+
+    <p>A <strong>trigger</strong> automatically executes when a specific event occurs (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</p>
+
+    <pre><code>-- Step 1: Create log table
+CREATE TABLE user_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    name VARCHAR(100),
+    created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Step 2: Create the trigger
+DELIMITER $$
+
+CREATE TRIGGER after_user_insert
+AFTER INSERT ON users
+FOR EACH ROW
+BEGIN
+    INSERT INTO user_log (user_id, name)
+    VALUES (NEW.id, NEW.name);
+END$$
+
+DELIMITER ;
+
+-- Step 3: Test
+CALL AddUser('Ritika Jain', 'ritika@example.com', 'Female', '1996-03-12', 74000);
+SELECT * FROM user_log;
+
+-- Drop trigger
+DROP TRIGGER IF EXISTS after_user_insert;</code></pre>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>BEFORE / AFTER</code></td><td>When the trigger runs</td></tr>
+        <tr><td><code>INSERT / UPDATE / DELETE</code></td><td>What kind of action triggers it</td></tr>
+        <tr><td><code>NEW.column</code></td><td>Refers to the new row (INSERT, UPDATE)</td></tr>
+        <tr><td><code>OLD.column</code></td><td>Refers to the old row (UPDATE, DELETE)</td></tr>
+        <tr><td><code>FOR EACH ROW</code></td><td>Executes for each affected row</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- ── MORE ── -->
+    <h2 id="more">More on MySQL</h2>
+
+    <h3>Logical Operators</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Operator</th><th>Description</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>AND</code></td><td>All conditions must be true</td><td><code>salary > 50000 AND gender = 'Male'</code></td></tr>
+        <tr><td><code>OR</code></td><td>At least one condition is true</td><td><code>gender = 'Male' OR gender = 'Other'</code></td></tr>
+        <tr><td><code>NOT</code></td><td>Reverses a condition</td><td><code>NOT gender = 'Female'</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Wildcards, DISTINCT, TRUNCATE</h3>
+    <pre><code>-- Wildcards
+WHERE name LIKE 'A%'     -- Starts with A
+WHERE name LIKE '_a%'    -- Second letter is 'a'
+
+-- DISTINCT
+SELECT DISTINCT gender FROM users;
+
+-- TRUNCATE (removes all rows, keeps structure)
+TRUNCATE TABLE users;</code></pre>
+
+    <h3>CHANGE vs MODIFY Column</h3>
+    <pre><code>-- CHANGE: rename and change datatype
+ALTER TABLE users CHANGE COLUMN city location VARCHAR(150);
+
+-- MODIFY: only change datatype
+ALTER TABLE users MODIFY COLUMN salary BIGINT;</code></pre>
+
+    <!-- ── CONCLUSION ── -->
+    <h2>Conclusion</h2>
+    <p>In this tutorial, we've covered the essentials of SQL, including how to create and manage databases, tables, and records. With this knowledge, you can start building and querying your own databases effectively.</p>
+
+    <!-- TAGS -->
+    <div class="tags-section">
+      <div class="tags-label">Tags</div>
+      <div class="tags">
+        <span class="tag">mysql</span>
+        <span class="tag">mysql tutorial</span>
+        <span class="tag">tutorial mysql</span>
+        <span class="tag">learn mysql</span>
+        <span class="tag">sql</span>
+        <span class="tag">database</span>
+      </div>
+    </div>
+
+  </article>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom">
+    <span> <img src="ShineVerse Logo.png" alt="Logo" style="width: 50px; height: 50px; vertical-align: middle; margin: 0 0.25rem;"> <img src="ShineVerse.png" alt="ShineVerse Pic" style="width: 200px; height: 30px; vertical-align: middle; margin: 0 0.25rem;"></span>
+    <span>
+      <a href="https://github.com/Shivambansal96" target="_blank">GitHub</a> &nbsp;&nbsp;
+      <a href="https://leetcode.com/u/Shivambansa96/" target="_blank">LeetCode</a> &nbsp;·&nbsp;
+      <!-- <a href="#">Twitter</a> &nbsp;·&nbsp; -->
+      <!-- <a href="#">YouTube</a> &nbsp;·&nbsp; -->
+      <!-- <a href="#">Facebook</a> -->
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('scroll-bar').style.width = pct + '%';
+  });
+
+  // Simple SQL syntax highlight for code blocks
+  document.querySelectorAll('pre code').forEach(block => {
+    let html = block.textContent;
+    const keywords = ['SELECT','FROM','WHERE','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','DROP','ALTER','TABLE','DATABASE','USE','SHOW','RENAME','TO','ADD','COLUMN','MODIFY','FIRST','AFTER','INDEX','VIEW','AS','ON','JOIN','INNER','LEFT','RIGHT','UNION','ALL','DISTINCT','ORDER','BY','ASC','DESC','LIMIT','OFFSET','GROUP','HAVING','WITH','ROLLUP','DELIMITER','BEGIN','END','PROCEDURE','TRIGGER','CALL','IF','IN','NOT','NULL','IS','AND','OR','BETWEEN','LIKE','TRUNCATE','CONSTRAINT','REFERENCES','FOREIGN','KEY','PRIMARY','UNIQUE','CHECK','DEFAULT','AUTO_INCREMENT','GRANT','FLUSH','PRIVILEGES','EXIT','COMMIT','ROLLBACK','SET'];
+    const fncs = ['COUNT','SUM','AVG','MIN','MAX','LENGTH','LOWER','UPPER','CONCAT','NOW','YEAR','MONTH','DAY','DATEDIFF','TIMESTAMPDIFF','CURDATE','ROUND','FLOOR','CEIL','MOD','IF','COALESCE'];
+
+    // Escape HTML
+    html = html.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    // Comments
+    html = html.replace(/(--[^\n]*)/g, '<span class="kw-comment">$1</span>');
+
+    // Strings
+    html = html.replace(/'([^']*)'/g, "<span class='kw-string'>'$1'</span>");
+
+    // Keywords
+    keywords.forEach(kw => {
+      html = html.replace(new RegExp(`\\b(${kw})\\b`, 'g'), '<span class="kw-keyword">$1</span>');
+    });
+
+    // Functions
+    fncs.forEach(fn => {
+      html = html.replace(new RegExp(`\\b(${fn})\\b`, 'g'), '<span class="kw-function">$1</span>');
+    });
+
+    // Numbers
+    html = html.replace(/\b(\d+)\b/g, '<span class="kw-number">$1</span>');
+
+    block.innerHTML = html;
+  });
+
+  // Stagger article children animation
+  document.querySelectorAll('.article > *').forEach((el, i) => {
+    el.style.animationDelay = (i * 0.03) + 's';
+  });
+
+  // Add copy buttons to code blocks
+  document.querySelectorAll('pre').forEach(pre => {
+    const button = document.createElement('button');
+    button.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    button.style.position = 'absolute';
+    button.style.top = '1rem';
+    button.style.right = '3rem';
+    button.style.background = 'var(--accent)';
+    button.style.color = '#000';
+    button.style.border = 'none';
+    button.style.padding = '0.25rem';
+    button.style.borderRadius = '4px';
+    button.style.cursor = 'pointer';
+    button.style.display = 'flex';
+    button.style.alignItems = 'center';
+    button.style.justifyContent = 'center';
+    button.title = 'Copy code';
+    button.addEventListener('click', () => {
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        button.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"></polyline></svg>';
+        setTimeout(() => {
+          button.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+        }, 2000);
+      });
+    });
+    pre.appendChild(button);
+  });
+</script>
+</body>
+</html>
