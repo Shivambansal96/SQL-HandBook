@@ -96,16 +96,6 @@ Uses Google Fonts:
 - JetBrains Mono (monospace for code)
 - Playfair Display (headings)
 
-## Contributing
-
-This is a static website. To contribute:
-1. Edit `index.html`
-2. Test in multiple browsers
-3. Ensure images are optimized
-
-## License
-
-© 2025 ShineVerse. All rights reserved.
 
 ## Links
 
